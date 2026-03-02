@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE | Cart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="announcement-bar">
+    <p>✦ Free Shipping on Orders Over $75 &nbsp;|&nbsp; 
+    Use Code <strong>LUXE20</strong> for 20% Off ✦</p>
+  </div>
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="nav-logo">LUXE</a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#products" class="nav-link">Shop</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+          </div>
+          <div class="nav-user" id="navUser" style="display:none">
+            <div class="user-avatar" onclick="toggleUserMenu()">👤</div>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-dropdown-header">
+                <strong id="userName">User</strong>
+                <span id="userEmail">user@email.com</span>
+              </div>
+              <hr class="divider">
+              <a href="dashboard.html">👤 My Profile</a>
+              <a href="orders.html">📦 My Orders</a>
+              <hr class="divider">
+              <a href="#" onclick="logout()" class="text-danger">🚪 Logout</a>
+            </div>
+          </div>
+          <button class="cart-btn" onclick="window.location.href='cart.html'">
+            🛒 <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="cart-page">
+    <div class="container">
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <p class="section-label">✦ Your Selection</p>
+          <h1 class="page-title">Shopping Cart</h1>
+        </div>
+        <a href="index.html#products" class="btn btn-outline btn-sm">
+          ← Continue Shopping
+        </a>
+      </div>
+
+      <!-- CART CONTENT -->
+      <div class="cart-layout" id="cartLayout">
+
+        <!-- LEFT — CART ITEMS -->
+        <div class="cart-items-section">
+
+          <!-- CART HEADER -->
+          <div class="cart-items-header">
+            <span id="cartItemCount">0 Items</span>
+            <button class="clear-cart-btn" onclick="clearCart()">
+              🗑️ Clear Cart
+            </button>
+          </div>
+
+          <!-- ITEMS LIST -->
+          <div id="cartItemsList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- EMPTY STATE -->
+          <div class="cart-empty" id="cartEmpty" style="display:none">
+            <div class="cart-empty-icon">🛒</div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added anything yet.</p>
+            <a href="index.html#products" class="btn btn-primary">
+              Start Shopping →
+            </a>
+          </div>
+
+        </div>
+
+        <!-- RIGHT — ORDER SUMMARY -->
+        <div class="order-summary" id="orderSummary">
+
+          <h3 class="summary-title">Order Summary</h3>
+
+          <!-- COUPON CODE -->
+          <div class="coupon-section">
+            <div class="coupon-input-wrap">
+              <input 
+                type="text" 
+                class="coupon-input" 
+                id="couponInput"
+                placeholder="Enter coupon code"
+              >
+              <button class="btn btn-outline btn-sm" onclick="applyCoupon()">
+                Apply
+              </button>
+            </div>
+            <p class="coupon-hint">Try: <span onclick="useCoupon('LUXE20')">LUXE20</span> or <span onclick="useCoupon('SAVE10')">SAVE10</span></p>
+            <div class="coupon-success" id="couponSuccess" style="display:none">
+              ✅ <span id="couponMessage"></span>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- PRICE BREAKDOWN -->
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">$0.00</span>
+            </div>
+            <div class="price-row" id="discountRow" style="display:none">
+              <span class="text-success">Discount</span>
+              <span class="text-success" id="summaryDiscount">-$0.00</span>
+            </div>
+            <div class="price-row">
+              <span>Shipping</span>
+              <span id="summaryShipping" class="text-success">Free</span>
+            </div>
+            <div class="price-row">
+              <span>Tax (8%)</span>
+              <span id="summaryTax">$0.00</span>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="price-row total-row">
+            <span>Total</span>
+            <span id="summaryTotal">$0.00</span>
+          </div>
+
+          <!-- CHECKOUT BUTTON -->
+          <button 
+            class="btn btn-primary btn-full checkout-btn" 
+            onclick="proceedToCheckout()"
+          >
+            Proceed to Checkout →
+          </button>
+
+          <!-- PAYMENT ICONS -->
+          <div class="payment-methods">
+            <span>💳</span><span>🏦</span>
+            <span>📱</span><span>🔒</span>
+          </div>
+          <p class="secure-text">🔒 Secure 256-bit SSL encrypted checkout</p>
+
+          <!-- CONTINUE SHOPPING -->
+          <a href="index.html#products" 
+             class="btn btn-outline btn-full" 
+             style="margin-top:12px">
+            ← Continue Shopping
+          </a>
+
+        </div>
+      </div>
+
+      <!-- CHECKOUT MODAL -->
+      <div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckout()">
+      </div>
+      <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-header">
+          <h3>Complete Your Order</h3>
+          <button class="modal-close" onclick="closeCheckout()">✕</button>
+        </div>
+
+        <!-- STEPS -->
+        <div class="checkout-steps">
+          <div class="checkout-step active" id="step1Btn">
+            <span class="step-num">1</span> Delivery
+          </div>
+          <div class="step-line"></div>
+          <div class="checkout-step" id="step2Btn">
+            <span class="step-num">2</span> Payment
+          </div>
+          <div class="step-line"></div>
+          <div class="checkout-step" id="step3Btn">
+            <span class="step-num">3</span> Confirm
+          </div>
+        </div>
+
+        <!-- STEP 1 — DELIVERY -->
+        <div class="modal-step" id="checkoutStep1">
+          <h4>Delivery Information</h4>
+          <div class="form-row" style="margin-top:20px">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" 
+                     id="shipFirstName" placeholder="John"
+                     style="padding-left:16px">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" 
+                     id="shipLastName" placeholder="Doe"
+                     style="padding-left:16px">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" 
+                   id="shipEmail" placeholder="your@email.com"
+                   style="padding-left:16px">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" 
+                   id="shipPhone" placeholder="+1 234 567 8900"
+                   style="padding-left:16px">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-input" 
+                   id="shipAddress" placeholder="123 Main Street"
+                   style="padding-left:16px">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" class="form-input" 
+                     id="shipCity" placeholder="New York"
+                     style="padding-left:16px">
+            </div>
+            <div class="form-group">
+              <label class="form-label">ZIP Code</label>
+              <input type="text" class="form-input" 
+                     id="shipZip" placeholder="10001"
+                     style="padding-left:16px">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" 
+                  onclick="goToStep(2)" style="margin-top:8px">
+            Continue to Payment →
+          </button>
+        </div>
+
+        <!-- STEP 2 — PAYMENT -->
+        <div class="modal-step" id="checkoutStep2" style="display:none">
+          <h4>Payment Details</h4>
+
+          <!-- PAYMENT METHOD TABS -->
+          <div class="payment-tabs" style="margin-top:20px">
+            <button class="payment-tab active" 
+                    onclick="selectPayment('card', this)">
+              💳 Credit Card
+            </button>
+            <button class="payment-tab" 
+                    onclick="selectPayment('upi', this)">
+              📱 UPI
+            </button>
+            <button class="payment-tab" 
+                    onclick="selectPayment('cod', this)">
+              💵 Cash on Delivery
+            </button>
+          </div>
+
+          <!-- CARD FORM -->
+          <div id="cardForm" style="margin-top:20px">
+            <div class="form-group">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-input" 
+                     id="cardNumber"
+                     placeholder="1234 5678 9012 3456"
+                     maxlength="19"
+                     oninput="formatCardNumber(this)"
+                     style="padding-left:16px">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Expiry Date</label>
+                <input type="text" class="form-input" 
+                       id="cardExpiry"
+                       placeholder="MM/YY"
+                       maxlength="5"
+                       oninput="formatExpiry(this)"
+                       style="padding-left:16px">
+              </div>
+              <div class="form-group">
+                <label class="form-label">CVV</label>
+                <input type="password" class="form-input" 
+                       id="cardCvv"
+                       placeholder="123"
+                       maxlength="3"
+                       style="padding-left:16px">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Name on Card</label>
+              <input type="text" class="form-input" 
+                     id="cardName"
+                     placeholder="John Doe"
+                     style="padding-left:16px">
+            </div>
+          </div>
+
+          <!-- UPI FORM -->
+          <div id="upiForm" style="display:none;margin-top:20px">
+            <div class="form-group">
+              <label class="form-label">UPI ID</label>
+              <input type="text" class="form-input" 
+                     id="upiId"
+                     placeholder="yourname@upi"
+                     style="padding-left:16px">
+            </div>
+          </div>
+
+          <!-- COD -->
+          <div id="codForm" style="display:none;margin-top:20px">
+            <div class="cod-info">
+              <span style="font-size:40px">💵</span>
+              <p>Pay when your order arrives at your doorstep.</p>
+              <p class="text-muted" style="font-size:13px">
+                Available for orders under $500
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:20px">
+            <button class="btn btn-outline" 
+                    onclick="goToStep(1)" style="flex:1">
+              ← Back
+            </button>
+            <button class="btn btn-primary" 
+                    onclick="goToStep(3)" style="flex:2">
+              Review Order →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3 — CONFIRM -->
+        <div class="modal-step" id="checkoutStep3" style="display:none">
+          <h4>Review Your Order</h4>
+          <div id="orderReview" style="margin-top:20px">
+            <!-- Rendered by JS -->
+          </div>
+          <div style="display:flex;gap:12px;margin-top:20px">
+            <button class="btn btn-outline" 
+                    onclick="goToStep(2)" style="flex:1">
+              ← Back
+            </button>
+            <button class="btn btn-primary place-order-btn" 
+                    onclick="placeOrder()" style="flex:2">
+              🎉 Place Order
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/orders.js"></script>
+
+</body>
+</html>

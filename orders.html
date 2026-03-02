@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE | My Orders</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="announcement-bar">
+    <p>✦ Free Shipping on Orders Over $75 &nbsp;|&nbsp; 
+    Use Code <strong>LUXE20</strong> for 20% Off ✦</p>
+  </div>
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="nav-logo">LUXE</a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#products" class="nav-link">Shop</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          </div>
+          <div class="nav-user" id="navUser" style="display:none">
+            <div class="user-avatar" onclick="toggleUserMenu()">👤</div>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-dropdown-header">
+                <strong id="userName">User</strong>
+                <span id="userEmail">user@email.com</span>
+              </div>
+              <hr class="divider">
+              <a href="dashboard.html">👤 My Profile</a>
+              <a href="orders.html">📦 My Orders</a>
+              <hr class="divider">
+              <a href="#" onclick="logout()" 
+                 class="text-danger">🚪 Logout</a>
+            </div>
+          </div>
+          <button class="cart-btn" 
+                  onclick="window.location.href='cart.html'">
+            🛒 <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="dashboard-page">
+    <div class="container">
+      <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">👤</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarName">User</strong>
+              <span id="sidebarEmail">user@email.com</span>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+              👤 My Profile
+            </a>
+            <a href="orders.html" class="sidebar-link active">
+              📦 My Orders
+            </a>
+            <a href="dashboard.html#wishlist" class="sidebar-link">
+              ❤️ Wishlist
+            </a>
+            <a href="dashboard.html#settings" class="sidebar-link">
+              ⚙️ Settings
+            </a>
+            <a href="#" onclick="logout()" 
+               class="sidebar-link text-danger">
+              🚪 Logout
+            </a>
+          </nav>
+        </aside>
+
+        <!-- CONTENT -->
+        <div class="dashboard-content">
+
+          <!-- PAGE HEADER -->
+          <div class="content-header">
+            <div>
+              <p class="section-label">✦ Order History</p>
+              <h1 class="page-title">My Orders</h1>
+            </div>
+            <a href="index.html#products" 
+               class="btn btn-primary btn-sm">
+              + Shop More
+            </a>
+          </div>
+
+          <!-- ORDER STATS -->
+          <div class="order-stats" id="orderStats">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- FILTER TABS -->
+          <div class="filter-tabs" style="margin-bottom:24px">
+            <button class="filter-tab active" 
+                    onclick="filterOrders('all', this)">
+              All Orders
+            </button>
+            <button class="filter-tab" 
+                    onclick="filterOrders('confirmed', this)">
+              Confirmed
+            </button>
+            <button class="filter-tab" 
+                    onclick="filterOrders('shipped', this)">
+              Shipped
+            </button>
+            <button class="filter-tab" 
+                    onclick="filterOrders('delivered', this)">
+              Delivered
+            </button>
+          </div>
+
+          <!-- ORDERS LIST -->
+          <div id="ordersList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- ORDER DETAIL MODAL -->
+          <div class="modal-overlay" id="orderDetailOverlay" 
+               onclick="closeOrderDetail()"></div>
+          <div class="order-detail-modal" id="orderDetailModal">
+            <div class="modal-header">
+              <h3>Order Details</h3>
+              <button class="modal-close" 
+                      onclick="closeOrderDetail()">✕</button>
+            </div>
+            <div id="orderDetailContent">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

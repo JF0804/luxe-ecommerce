@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE | Product</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="announcement-bar">
+    <p>✦ Free Shipping on Orders Over $75 &nbsp;|&nbsp;
+    Use Code <strong>LUXE20</strong> for 20% Off ✦</p>
+  </div>
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="nav-logo">LUXE</a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#products" class="nav-link">Shop</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="nav-search" id="searchBox">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search..." 
+                   id="searchInput" autocomplete="off">
+            <div class="search-dropdown" id="searchDropdown">
+            </div>
+          </div>
+          <div class="nav-auth" id="navAuth">
+            <a href="login.html" 
+               class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" 
+               class="btn btn-primary btn-sm">Register</a>
+          </div>
+          <div class="nav-user" id="navUser" style="display:none">
+            <div class="user-avatar" onclick="toggleUserMenu()">
+              👤
+            </div>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-dropdown-header">
+                <strong id="userName">User</strong>
+                <span id="userEmail">email</span>
+              </div>
+              <hr class="divider">
+              <a href="dashboard.html">👤 My Profile</a>
+              <a href="orders.html">📦 My Orders</a>
+              <hr class="divider">
+              <a href="#" onclick="logout()" 
+                 class="text-danger">🚪 Logout</a>
+            </div>
+          </div>
+          <button class="cart-btn" 
+                  onclick="window.location.href='cart.html'">
+            🛒 
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT PAGE -->
+  <main class="product-page">
+    <div class="container">
+
+      <!-- BREADCRUMB -->
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="index.html#products">Shop</a>
+        <span>›</span>
+        <span id="breadcrumbName">Product</span>
+      </div>
+
+      <!-- PRODUCT DETAIL -->
+      <div class="product-detail" id="productDetail">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- TABS -->
+      <div class="product-tabs-section">
+        <div class="product-tabs">
+          <button class="product-tab active" 
+                  onclick="showTab('description', this)">
+            Description
+          </button>
+          <button class="product-tab" 
+                  onclick="showTab('reviews', this)">
+            Reviews
+          </button>
+          <button class="product-tab" 
+                  onclick="showTab('shipping', this)">
+            Shipping
+          </button>
+        </div>
+
+        <div class="tab-content" id="tab-description">
+          <div id="productDescription"></div>
+        </div>
+
+        <div class="tab-content" id="tab-reviews" 
+             style="display:none">
+          <div id="productReviews"></div>
+        </div>
+
+        <div class="tab-content" id="tab-shipping" 
+             style="display:none">
+          <div class="shipping-info">
+            <div class="shipping-item">
+              <span>🚀</span>
+              <div>
+                <strong>Standard Delivery</strong>
+                <p>3-5 business days · Free over $75</p>
+              </div>
+            </div>
+            <div class="shipping-item">
+              <span>⚡</span>
+              <div>
+                <strong>Express Delivery</strong>
+                <p>1-2 business days · $12.99</p>
+              </div>
+            </div>
+            <div class="shipping-item">
+              <span>🔄</span>
+              <div>
+                <strong>Free Returns</strong>
+                <p>30-day hassle-free returns</p>
+              </div>
+            </div>
+            <div class="shipping-item">
+              <span>🔒</span>
+              <div>
+                <strong>Secure Packaging</strong>
+                <p>Premium packaging for all orders</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELATED PRODUCTS -->
+      <div class="related-section">
+        <p class="section-label">✦ You May Also Like</p>
+        <h2 class="section-title" 
+            style="font-size:32px;margin-bottom:28px">
+          Related Products
+        </h2>
+        <div class="grid-4" id="relatedProducts"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/product.js"></script>
+
+</body>
+</html>

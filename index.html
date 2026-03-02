@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- tells browser this is HTML5 -->
+  
+  <meta charset="UTF-8">
+  <!-- handles all characters, emojis, symbols -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- makes it responsive on mobile -->
+
+  <meta name="description" content="LUXE - Premium E-Commerce Store">
+  <!-- shows in Google search results -->
+
+  <title>LUXE | Home</title>
+  <!-- tab title in browser -->
+
+  <!-- CSS files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+  <!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <p>✦ Free Shipping on Orders Over $75 &nbsp;|&nbsp; Use Code <strong>LUXE20</strong> for 20% Off ✦</p>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- LOGO -->
+      <a href="index.html" class="nav-logo">LUXE</a>
+
+      <!-- NAV LINKS -->
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#products" class="nav-link">Shop</a>
+        <a href="#categories" class="nav-link">Collections</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <!-- NAV ACTIONS -->
+      <div class="nav-actions">
+
+        <!-- SEARCH -->
+        <div class="nav-search" id="searchBox">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            placeholder="Search products..." 
+            id="searchInput"
+            autocomplete="off"
+          >
+          <!-- Search Results Dropdown -->
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+
+        <!-- WISHLIST -->
+        <a href="#" class="nav-icon-btn" id="wishlistBtn" title="Wishlist">
+          🤍
+          <span class="icon-badge" id="wishlistCount">0</span>
+        </a>
+
+        <!-- AUTH BUTTONS (shown when logged out) -->
+        <div class="nav-auth" id="navAuth">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <!-- USER MENU (shown when logged in) -->
+        <div class="nav-user" id="navUser" style="display:none">
+          <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()">
+            👤
+          </div>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header">
+              <strong id="userName">John</strong>
+              <span id="userEmail">john@email.com</span>
+            </div>
+            <hr class="divider">
+            <a href="dashboard.html">👤 My Profile</a>
+            <a href="orders.html">📦 My Orders</a>
+            <a href="#" id="adminLink" style="display:none">🛠️ Admin Panel</a>
+            <hr class="divider">
+            <a href="#" onclick="logout()" class="text-danger">🚪 Logout</a>
+          </div>
+        </div>
+
+        <!-- CART BUTTON -->
+        <button class="cart-btn" onclick="window.location.href='cart.html'">
+          🛒
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <!-- MOBILE MENU TOGGLE -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#categories">Collections</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+
+  </div>
+</header>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <main id="main-content">
+
+  <!-- ================================
+       HERO SECTION
+  ================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-effects">
+      <div class="hero-glow"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <!-- LEFT SIDE -->
+        <div class="hero-left">
+          <span class="hero-badge">✦ New Season Collection 2025</span>
+
+          <h1 class="hero-title">
+            Shop the <br>
+            <em>Finest</em> <br>
+            Products
+          </h1>
+
+          <p class="hero-subtitle">
+            Curated luxury goods, premium electronics, and exclusive 
+            lifestyle essentials — delivered to your door with care.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary btn-lg">
+              Shop Now →
+            </a>
+            <a href="#categories" class="btn btn-outline btn-lg">
+              Browse Collections
+            </a>
+          </div>
+
+          <!-- TRUST BADGES -->
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span>✅</span>
+              <span>Free Returns</span>
+            </div>
+            <div class="trust-item">
+              <span>🔒</span>
+              <span>Secure Payment</span>
+            </div>
+            <div class="trust-item">
+              <span>🚀</span>
+              <span>Fast Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE — STATS -->
+        <div class="hero-right">
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="stat-number">12K+</div>
+              <div class="stat-label">Products</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Satisfaction</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number">4.9★</div>
+              <div class="stat-label">Avg Rating</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number">50K+</div>
+              <div class="stat-label">Customers</div>
+            </div>
+          </div>
+
+          <!-- FEATURED PRODUCT CARD -->
+          <div class="hero-product-card">
+            <div class="hero-product-emoji">⌚</div>
+            <div class="hero-product-info">
+              <div class="hero-product-name">Pro Smartwatch X12</div>
+              <div class="hero-product-price">$299 <span>$399</span></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="addToCartById(1)">
+              Add +
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       CATEGORIES SECTION
+  ================================ -->
+  <section class="section categories-section" id="categories">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <p class="section-label">✦ Browse By Category</p>
+          <h2 class="section-title">Shop Collections</h2>
+        </div>
+        <a href="#products" class="btn btn-outline btn-sm">View All →</a>
+      </div>
+
+      <div class="grid-4" id="categoriesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       PRODUCTS SECTION
+  ================================ -->
+  <section class="section products-section" id="products">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <p class="section-label">✦ Curated Picks</p>
+          <h2 class="section-title">Featured Products</h2>
+        </div>
+      </div>
+
+      <!-- FILTER TABS -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" onclick="filterProducts('All', this)">All</button>
+        <button class="filter-tab" onclick="filterProducts('Electronics', this)">Electronics</button>
+        <button class="filter-tab" onclick="filterProducts('Fashion', this)">Fashion</button>
+        <button class="filter-tab" onclick="filterProducts('Beauty', this)">Beauty</button>
+        <button class="filter-tab" onclick="filterProducts('Home', this)">Home</button>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="grid-4" id="productsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+</main>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <!-- we build this next -->
+  </footer>
+
+  <!-- JS files — always at bottom! -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
